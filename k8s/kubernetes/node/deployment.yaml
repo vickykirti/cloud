@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: node-demo
+  namespace: k8s-demo
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: node-demo
+  template:
+    metadata:
+      labels:
+        app: node-demo
+    spec:
+      containers:
+      - name: node
+        image: paulbrow06/k8s-demo:v1.0
+        imagePullPolicy: IfNotPresent
+
+        envFrom:
+        - configMapRef:
+            name: node-config
+
+        ports:
+        - containerPort: 3000

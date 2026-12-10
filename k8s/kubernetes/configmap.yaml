@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: node-config
+  namespace: k8s-demo
+data:
+  MONGO_URL: mongodb://mongo-service:27017

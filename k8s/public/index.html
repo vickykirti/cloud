@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Docker Demo</title>
+</head>
+
+<body>
+
+<h1>Hello Docker!</h1>
+
+<button onclick="loadData()">
+Load API
+</button>
+
+<pre id="output"></pre>
+
+<script>
+
+async function loadData(){
+
+    const response = await fetch("/api");
+
+    const data = await response.json();
+
+    document.getElementById("output").textContent =
+        JSON.stringify(data, null, 2);
+}
+
+</script>
+
+</body>
+</html>
